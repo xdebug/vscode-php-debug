@@ -35,9 +35,9 @@ export class DbgpConnection extends EventEmitter {
     private _parsingState: ParsingState
     private _chunksDataLength: number
     private _chunks: Buffer[]
-    private _dataLength: number
+    private _dataLength!: number
     private _closePromise: Promise<void>
-    private _closePromiseResolveFn: () => void
+    private _closePromiseResolveFn!: () => void
 
     constructor(socket: Transport) {
         super()

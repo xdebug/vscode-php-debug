@@ -214,7 +214,7 @@ class InnerCloudTransport extends EventEmitter implements Transport {
         return this._open && this._socket.writable
     }
 
-    write(buffer: string | Uint8Array, cb?: ((err?: Error | undefined) => void) | undefined): boolean {
+    write(buffer: string | Uint8Array, cb?: ((err?: Error | null) => void)): boolean {
         return this._socket.write(buffer, cb)
     }
 

@@ -586,7 +586,7 @@ export class Property extends BaseProperty {
     /** the context this property belongs to */
     context: Context
 
-    children: Property[]
+    declare children: Property[]
 
     /**
      * @param  {Element} propertyNode
@@ -724,7 +724,7 @@ export class PropertyValueResponse extends Response {
 
 /** class for properties returned from eval commands. These don't have a full name or an ID, but have all children already inlined. */
 export class EvalResultProperty extends BaseProperty {
-    children: EvalResultProperty[]
+    declare children: EvalResultProperty[]
     constructor(propertyNode: Element) {
         super(propertyNode)
         if (this.hasChildren) {
