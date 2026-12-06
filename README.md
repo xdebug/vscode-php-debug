@@ -174,7 +174,7 @@ For setup instructions, see the [Xdebug control_socket documentation](https://xd
 
 ## Contributing
 
-To hack on this adapter, clone the repository and open it in VS Code. You need NodeJS with NPM installed and in your PATH. Also a recent PHP and Xdebug should be installed and in your PATH.
+To hack on this adapter, clone the repository and open it in VS Code. You need Node.js 24 with npm installed and in your PATH. Also a recent PHP and Xdebug should be installed and in your PATH.
 
 1. Install NPM packages by either running `npm install` on command line in the project directory or selecting `Terminal / Run Task... / npm / npm: install` in VS Code menu.
 2. Run the build/watch process either by running `npm run watch` on command line in the project directory or selecting `Terminal / Run Build Task...` in VS Code menu.

@@ -16,7 +16,7 @@ export interface Transport {
     on(event: 'data', listener: (data: Buffer) => void): this
     on(event: 'error', listener: (error: Error) => void): this
     on(event: 'close', listener: () => void): this
-    write(buffer: Uint8Array | string, cb?: (err?: Error) => void): boolean
+    write(buffer: Uint8Array | string, cb?: (err?: Error | null) => void): boolean
     end(callback?: () => void): this
     destroy(error?: Error): this
 }

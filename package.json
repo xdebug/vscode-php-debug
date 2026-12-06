@@ -22,7 +22,7 @@
   ],
   "engines": {
     "vscode": "^1.66.1",
-    "node": "^20.18.2"
+    "node": "^24.0.0"
   },
   "sponsor": {
     "url": "https://github.com/sponsors/zobo"
@@ -64,7 +64,7 @@
     "@types/chai": "4.3.9",
     "@types/chai-as-promised": "^7.1.8",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^16.18.126",
+    "@types/node": "^24.0.0",
     "@types/relateurl": "^0.2.33",
     "@types/semver": "^7.7.0",
     "@types/vscode": "^1.66.0",
@@ -85,7 +85,7 @@
     "prettier": "2.8.8",
     "semantic-release": "^24.2.9",
     "semantic-release-vsce": "^6.0.11",
-    "typescript": "^4.9.5"
+    "typescript": "^5.7.3"
   },
   "release": {
     "branches": [

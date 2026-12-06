@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.18.2' # renovate:keep-up-to-date
+          node-version: '24' # renovate:keep-up-to-date
       - name: Install npm dependencies
         run: npm ci
       - name: Prettier
@@ -72,7 +72,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.18.2' # renovate:keep-up-to-date
+          node-version: '24' # renovate:keep-up-to-date
       - name: Install npm dependencies
         run: npm ci
       - name: Build VS Code extension
