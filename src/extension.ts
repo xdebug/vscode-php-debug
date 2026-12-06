@@ -173,6 +173,10 @@ export function activate(context: vscode.ExtensionContext) {
     const copyVar = async (arg: IVariablesContext, context: string) => {
         const aci = vscode.debug.activeStackItem
         if (aci && aci instanceof vscode.DebugStackFrame) {
+            if (!arg) {
+                await vscode.window.showErrorMessage('No stack frame item selected')
+                return
+            }
             const ret = (await vscode.debug.activeDebugSession?.customRequest('evaluate', <EvaluateExtendedArguments>{
                 context,
                 expression: arg.variable.evaluateName,

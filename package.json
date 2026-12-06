@@ -571,6 +571,18 @@
         {
           "command": "extension.php-debug.pauseXdebugControlSocket",
           "when": "isLinux || isWindows"
+        },
+        {
+          "command": "extension.php-debug.copyVarExport",
+          "when": "false"
+        },
+        {
+          "command": "extension.php-debug.copyJson",
+          "when": "false"
+        },
+        {
+          "command": "extension.php-debug.copyRaw",
+          "when": "false"
         }
       ],
       "debug/variables/context": [
