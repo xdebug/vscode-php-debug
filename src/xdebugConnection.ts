@@ -71,7 +71,7 @@ export class Response {
         if (documentElement.firstChild && documentElement.firstChild.nodeName === 'error') {
             const errorNode = <Element>documentElement.firstChild
             const code = parseInt(errorNode.getAttribute('code')!)
-            const message = errorNode.textContent!
+            const message = errorNode.textContent
             throw new XdebugError(message, code)
         }
         this.transactionId = parseInt(documentElement.getAttribute('transaction_id')!)
@@ -106,7 +106,7 @@ export class StatusResponse extends Response {
             if (messageNode.hasAttribute('exception')) {
                 this.exception = {
                     name: messageNode.getAttribute('exception')!,
-                    message: messageNode.textContent!,
+                    message: messageNode.textContent,
                 }
                 if (messageNode.hasAttribute('code')) {
                     this.exception.code = parseInt(messageNode.getAttribute('code')!)
@@ -196,7 +196,7 @@ export class Stream {
         this.type = document.documentElement.getAttribute('type')!
         const encoding = document.documentElement.getAttribute('encoding')
         if (encoding) {
-            this.value = iconv.encode(document.documentElement.textContent!, encoding).toString()
+            this.value = iconv.encode(document.documentElement.textContent, encoding).toString()
         } else {
             this.value = document.documentElement.textContent!
         }
@@ -472,7 +472,7 @@ export class SourceResponse extends Response {
     source: string
     constructor(document: XMLDocument, connection: Connection) {
         super(document, connection)
-        this.source = Buffer.from(document.documentElement.textContent!, 'base64').toString()
+        this.source = Buffer.from(document.documentElement.textContent, 'base64').toString()
     }
 }
 
@@ -570,7 +570,7 @@ export abstract class BaseProperty {
             } else {
                 const encoding = propertyNode.getAttribute('encoding')
                 if (encoding) {
-                    this.value = iconv.encode(propertyNode.textContent!, encoding).toString()
+                    this.value = iconv.encode(propertyNode.textContent, encoding).toString()
                 } else {
                     this.value = propertyNode.textContent!
                 }
@@ -586,7 +586,7 @@ export class Property extends BaseProperty {
     /** the context this property belongs to */
     context: Context
 
-    children: Property[]
+    declare children: Property[]
 
     /**
      * @param  {Element} propertyNode
@@ -631,9 +631,9 @@ function decodeTag(propertyNode: Element, tagName: string): string {
     const tag = propertyNode.getElementsByTagName(tagName).item(0)!
     const encoding = tag.getAttribute('encoding')
     if (encoding) {
-        return iconv.encode(tag.textContent!, encoding).toString()
+        return iconv.encode(tag.textContent, encoding).toString()
     } else {
-        return tag.textContent!
+        return tag.textContent
     }
 }
 
@@ -714,7 +714,7 @@ export class PropertyValueResponse extends Response {
         } else {
             const encoding = document.documentElement.getAttribute('encoding')
             if (encoding) {
-                this.value = iconv.encode(document.documentElement.textContent!, encoding).toString()
+                this.value = iconv.encode(document.documentElement.textContent, encoding).toString()
             } else {
                 this.value = document.documentElement.textContent!
             }
@@ -724,7 +724,7 @@ export class PropertyValueResponse extends Response {
 
 /** class for properties returned from eval commands. These don't have a full name or an ID, but have all children already inlined. */
 export class EvalResultProperty extends BaseProperty {
-    children: EvalResultProperty[]
+    declare children: EvalResultProperty[]
     constructor(propertyNode: Element) {
         super(propertyNode)
         if (this.hasChildren) {

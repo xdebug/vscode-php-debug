@@ -61,7 +61,7 @@ export class ControlSocket {
             })
             s.on('data', data => {
                 s.destroy()
-                if (data.length > 0 && data.at(data.length - 1) == 0) {
+                if (data.length > 0 && data[data.length - 1] == 0) {
                     resolve(decode(data.subarray(0, data.length - 1), ENCODING))
                 } else {
                     resolve(decode(data, ENCODING))

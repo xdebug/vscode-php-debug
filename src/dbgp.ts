@@ -16,7 +16,7 @@ export interface Transport {
     on(event: 'data', listener: (data: Buffer) => void): this
     on(event: 'error', listener: (error: Error) => void): this
     on(event: 'close', listener: () => void): this
-    write(buffer: Uint8Array | string, cb?: (err?: Error) => void): boolean
+    write(buffer: Uint8Array | string, cb?: (err?: Error | null) => void): boolean
     end(callback?: () => void): this
     destroy(error?: Error): this
 }
@@ -35,9 +35,9 @@ export class DbgpConnection extends EventEmitter {
     private _parsingState: ParsingState
     private _chunksDataLength: number
     private _chunks: Buffer[]
-    private _dataLength: number
+    private _dataLength!: number
     private _closePromise: Promise<void>
-    private _closePromiseResolveFn: () => void
+    private _closePromiseResolveFn!: () => void
 
     constructor(socket: Transport) {
         super()

@@ -134,13 +134,13 @@ export interface LaunchRequestArguments extends VSCodeDebugProtocol.LaunchReques
 
 class PhpDebugSession extends vscode.DebugSession {
     /** The arguments that were given to initializeRequest */
-    private _initializeArgs: VSCodeDebugProtocol.InitializeRequestArguments
+    private _initializeArgs!: VSCodeDebugProtocol.InitializeRequestArguments
 
     /** The arguments that were given to launchRequest */
-    private _args: LaunchRequestArguments
+    private _args!: LaunchRequestArguments
 
     /** The TCP server that listens for Xdebug connections */
-    private _server: net.Server
+    private _server!: net.Server
 
     /** The child process of the launched PHP script, if launched by the debug adapter */
     private _phpProcess?: IProgram
@@ -205,16 +205,16 @@ class PhpDebugSession extends vscode.DebugSession {
     private _logPointManager = new LogPointManager()
 
     /** The proxy initialization and termination connection. */
-    private _proxyConnect: ProxyConnect
+    private _proxyConnect?: ProxyConnect
 
     /** Optional cloud connection */
-    private _xdebugCloudConnection: XdebugCloudConnection
+    private _xdebugCloudConnection?: XdebugCloudConnection
 
     /** the promise that gets resolved once we receive the done request */
-    private _donePromise: Promise<void>
+    private _donePromise!: Promise<void>
 
     /** resolves the done promise */
-    private _donePromiseResolveFn: () => void
+    private _donePromiseResolveFn!: () => void
 
     constructor() {
         super()

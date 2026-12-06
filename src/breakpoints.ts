@@ -297,7 +297,7 @@ export class BreakpointAdapter extends EventEmitter {
         }
     }
 
-    private _processPromise: Promise<void>
+    private _processPromise!: Promise<void>
 
     public process = (): Promise<void> => {
         if (this._executing) {
