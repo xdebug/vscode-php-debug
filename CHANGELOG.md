@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.41.0]
+
+- Add presentation hint to local scope.
+
 ## [1.40.2]
 
 - Fix var_export so that keys are properly quoted.

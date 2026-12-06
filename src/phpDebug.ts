@@ -1141,7 +1141,7 @@ class PhpDebugSession extends vscode.DebugSession {
         args: VSCodeDebugProtocol.ScopesArguments
     ): Promise<void> {
         try {
-            let scopes: vscode.Scope[] = []
+            let scopes: VSCodeDebugProtocol.Scope[] = []
             if (this._errorStackFrames.has(args.frameId)) {
                 // VS Code is requesting the scopes for a virtual error stack frame
                 const status = this._errorStackFrames.get(args.frameId)!
@@ -1162,7 +1162,11 @@ class PhpDebugSession extends vscode.DebugSession {
                     // so when VS Code does a variablesRequest with that ID we do a context_get and not a property_get
                     this._contexts.set(variableId, context)
                     // send VS Code the variable ID as identifier
-                    return new vscode.Scope(context.name, variableId)
+                    const s: VSCodeDebugProtocol.Scope = new vscode.Scope(context.name, variableId)
+                    if (context.id == 0) {
+                        s.presentationHint = 'locals'
+                    }
+                    return s
                 })
                 const status = this._statuses.get(stackFrame.connection)
                 if (status && status.exception) {
