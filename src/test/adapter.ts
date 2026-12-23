@@ -766,6 +766,52 @@ describe('PHP Debug Adapter', () => {
         })
     })
 
+    describe('arrays with more elements than max_children', () => {
+        const program = path.join(TEST_PROJECT, 'large_array.php')
+
+        let frameId: number
+        let localVariables: DebugProtocol.Variable[]
+
+        beforeEach(async () => {
+            await client.launch({ program })
+            await client.setBreakpointsRequest({ source: { path: program }, breakpoints: [{ line: 6 }] })
+            await client.configurationDoneRequest()
+            const { frame } = await assertStoppedLocation('breakpoint', program, 6)
+            frameId = frame.id
+            const localScope = (await client.scopesRequest({ frameId })).body.scopes[0]
+            localVariables = (await client.variablesRequest({ variablesReference: localScope.variablesReference })).body
+                .variables
+        })
+
+        async function evaluate(context: string, expression: string): Promise<string> {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment
+            return (await client.evaluateRequest({ context: context as any, frameId, expression })).body.result
+        }
+
+        it('should copy all elements as var_export', async () => {
+            const lines = Array.from({ length: 250 }, (_, i) => `  ${i} => ${i},\n`)
+            assert.equal(await evaluate('clipboard-var_export', '$numbers'), `array (\n${lines.join('')})`)
+        })
+        it('should copy all elements as JSON', async () => {
+            const json = JSON.parse(await evaluate('clipboard-json', '$numbers')) as { [key: string]: number }
+            assert.deepEqual(
+                Object.values(json),
+                Array.from({ length: 250 }, (_, i) => i)
+            )
+        })
+        it('should set the value of an element after the first page', async () => {
+            const { variablesReference } = localVariables.find(variable => variable.name === '$numbers')!
+            await client.setVariableRequest({ variablesReference, name: '249', value: '7' })
+            assert.equal(await evaluate('watch', '$numbers[249]'), '7')
+        })
+        it('should escape and quote string keys as var_export', async () => {
+            assert.equal(
+                await evaluate('clipboard-var_export', '$keys'),
+                "array (\n  'it\\'s' => 1,\n  'back\\\\slash' => 2,\n  '007' => 3,\n  '-0' => 4,\n  '9223372036854775808' => 5,\n  -5 => 6,\n  13 => 7,\n)"
+            )
+        })
+    })
+
     describe('virtual sources', () => {
         it('should break on an exception inside eval code')
         it('should return the eval code with a source request')

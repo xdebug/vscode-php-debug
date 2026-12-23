@@ -625,6 +625,29 @@ export class Property extends BaseProperty {
         }
         return (await this.context.stackFrame.connection.sendPropertyGetCommand(this, page)).children
     }
+
+    /**
+     * Returns all child properties. Xdebug sends no more than `max_children` of them in one response, so this requests
+     * page after page until every child was received.
+     */
+    public async getAllChildren(): Promise<Property[]> {
+        if (!this.hasChildren) {
+            return []
+        }
+        if (this.children.length === this.numberOfChildren) {
+            return this.children
+        }
+        const children = await this.getChildren()
+        for (let page = 1; children.length < this.numberOfChildren; page++) {
+            const pageChildren = await this.getChildren(page)
+            if (pageChildren.length === 0) {
+                // fewer children than announced, do not ask for more
+                break
+            }
+            children.push(...pageChildren)
+        }
+        return children
+    }
 }
 
 function decodeTag(propertyNode: Element, tagName: string): string {

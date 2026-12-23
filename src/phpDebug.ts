@@ -1191,11 +1191,7 @@ class PhpDebugSession extends vscode.DebugSession {
                 if (!container.hasChildren) {
                     throw new Error('Cannot edit property without children')
                 }
-                if (container.children.length === container.numberOfChildren) {
-                    properties = container.children
-                } else {
-                    properties = await container.getChildren()
-                }
+                properties = await container.getAllChildren()
             } else if (this._contexts.has(args.variablesReference)) {
                 const context = this._contexts.get(args.variablesReference)!
                 properties = await context.getProperties()
