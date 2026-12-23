@@ -20,17 +20,7 @@ async function _varJsonProperty(property: xdebug.Property, depth: number = 0): P
 
     let displayValue: string
     if (property.hasChildren || property.type === 'array' || property.type === 'object') {
-        let properties: xdebug.Property[]
-        if (property.hasChildren) {
-            if (property.children.length === property.numberOfChildren) {
-                properties = property.children
-            } else {
-                // TODO: also take into account the number of children for pagination
-                properties = await property.getChildren()
-            }
-        } else {
-            properties = []
-        }
+        const properties = await property.getAllChildren()
 
         const obj = await Promise.all(
             properties.map(async property => {

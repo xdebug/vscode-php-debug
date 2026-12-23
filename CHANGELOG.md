@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.40.3]
+
+- Fix copying and editing arrays and objects with more than `max_children` elements.
+- Fix var_export of keys that contain quotes or backslashes and of numeric strings that are not integers.
+
 ## [1.40.2]
 
 - Fix var_export so that keys are properly quoted.

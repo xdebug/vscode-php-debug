@@ -1,5 +1,14 @@
 import * as xdebug from './xdebugConnection'
 
+/** PHP only casts canonical decimal integers to int keys, so '007', '-0' or a number that is too big stay strings */
+function isIntegerKey(key: string): boolean {
+    return /^(0|-?[1-9][0-9]*)$/.test(key) && BigInt.asIntN(64, BigInt(key)) === BigInt(key)
+}
+
+function quote(value: string): string {
+    return `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
+}
+
 export async function varExportProperty(property: xdebug.Property, indent: string = ''): Promise<string> {
     if (indent.length >= 20) {
         // prevent infinite recursion
@@ -8,21 +17,11 @@ export async function varExportProperty(property: xdebug.Property, indent: strin
 
     let displayValue: string
     if (property.hasChildren || property.type === 'array' || property.type === 'object') {
-        let properties: xdebug.Property[]
-        if (property.hasChildren) {
-            if (property.children.length === property.numberOfChildren) {
-                properties = property.children
-            } else {
-                // TODO: also take into account the number of children for pagination
-                properties = await property.getChildren()
-            }
-        } else {
-            properties = []
-        }
+        const properties = await property.getAllChildren()
         displayValue = (
             await Promise.all(
                 properties.map(async property => {
-                    const name = /^-?[0-9]+$/.test(property.name) ? `${property.name}` : `'${property.name}'`
+                    const name = isIntegerKey(property.name) ? property.name : quote(property.name)
                     const indent2 = indent + '  '
                     if (property.hasChildren) {
                         return `${indent2}${name} => \n${indent2}${await varExportProperty(property, indent2)},`
@@ -54,8 +53,7 @@ export async function varExportProperty(property: xdebug.Property, indent: strin
                 )
                 displayValue = p2.value
             }
-            const escaped = displayValue.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
-            displayValue = `'${escaped}'`
+            displayValue = quote(displayValue)
         } else if (property.type === 'bool') {
             displayValue = Boolean(parseInt(displayValue, 10)).toString()
         }
